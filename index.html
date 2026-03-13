@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="合同会社Right education — 金融・経営・教育を通じて、個人と企業の「最適」を形にするプロフェッショナル集団。埼玉県所沢市。" />
+  <title>Right education | 合同会社Right education</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-slate-50:  #f8fafc;
+      --color-slate-100: #f1f5f9;
+      --color-slate-200: #e2e8f0;
+      --color-slate-300: #cbd5e1;
+      --color-slate-400: #94a3b8;
+      --color-slate-500: #64748b;
+      --color-slate-600: #475569;
+      --color-slate-700: #334155;
+      --color-slate-800: #1e293b;
+      --color-slate-900: #0f172a;
+      --color-amber-100: #fef3c7;
+      --color-amber-400: #fbbf24;
+      --color-amber-500: #f59e0b;
+      --color-amber-600: #d97706;
+      --color-amber-700: #b45309;
+      --font-sans: 'Inter', 'Noto Sans JP', sans-serif;
+      --transition-base: 0.3s ease;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.1);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,.1), 0 4px 6px rgba(0,0,0,.05);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,.1), 0 10px 10px rgba(0,0,0,.04);
+      --shadow-2xl: 0 25px 50px rgba(0,0,0,.25);
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-2xl: 2rem;
+      --radius-full: 9999px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-slate-50);
+      color: var(--color-slate-900);
+      overflow-x: hidden;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-slate-400);
+      margin-bottom: 0.75rem;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      transition: background var(--transition-base), box-shadow var(--transition-base), padding var(--transition-base);
+      padding: 1.5rem 0;
+    }
+
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-md);
+      padding: 0.875rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--color-slate-900);
+      border-radius: 0.5rem;
+    }
+
+    .nav-logo-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--color-amber-400);
+    }
+
+    .nav-logo-text {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--color-slate-900);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-slate-700);
+      text-decoration: none;
+      transition: color var(--transition-base);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-amber-500);
+      transition: width var(--transition-base);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-amber-600);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile menu toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-slate-900);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu overlay */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #fff;
+      padding-top: 5rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    #mobile-menu.open {
+      display: flex;
+    }
+
+    #mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-slate-800);
+      text-decoration: none;
+      transition: color var(--transition-base);
+    }
+
+    #mobile-menu a:hover {
+      color: var(--color-amber-600);
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 20%, #f1f5f9 0%, #e2e8f0 100%);
+      z-index: 0;
+    }
+
+    .hero-deco {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.04);
+      transform: skewX(-12deg) translateX(5rem);
+      z-index: 0;
+    }
+
+    .hero-deco-2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 25%;
+      height: 40%;
+      background: rgba(245, 158, 11, 0.05);
+      transform: skewX(8deg) translateX(-3rem);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.375rem 1rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-amber-700);
+      background: var(--color-amber-100);
+      border-radius: var(--radius-full);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--color-slate-900);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--color-slate-900) 0%, var(--color-slate-600) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--color-slate-500);
+      line-height: 1.8;
+      max-width: 38rem;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: var(--color-slate-900);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: background var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-slate-800);
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary svg {
+      width: 1rem;
+      height: 1rem;
+      transition: transform var(--transition-base);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: #fff;
+      color: var(--color-slate-900);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--color-slate-200);
+      text-decoration: none;
+      transition: background var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-slate-50);
+      border-color: var(--color-slate-300);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll-hint svg {
+      width: 2rem;
+      height: 2rem;
+      color: var(--color-slate-300);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-heading {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .about-divider {
+      width: 3.5rem;
+      height: 3px;
+      background: var(--color-amber-500);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    .about-text {
+      color: var(--color-slate-500);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+      font-size: 0.9375rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--color-slate-50);
+      padding: 1.5rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-slate-100);
+    }
+
+    .stat-card .stat-title {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--color-slate-900);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card .stat-desc {
+      font-size: 0.8125rem;
+      color: var(--color-slate-400);
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-frame {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-2xl);
+    }
+
+    .about-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .about-image-frame:hover img {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    .about-quote-card {
+      position: absolute;
+      bottom: -1.75rem;
+      left: -1.75rem;
+      background: var(--color-slate-900);
+      color: #fff;
+      padding: 1.75rem 2rem;
+      border-radius: var(--radius-xl);
+      max-width: 18rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .about-quote-card p {
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-quote-card span {
+      font-size: 0.75rem;
+      color: var(--color-slate-400);
+    }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    #services {
+      padding: 7rem 0;
+      background: var(--color-slate-50);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--color-slate-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-slate-400);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--color-slate-100);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+      text-align: left;
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-6px);
+    }
+
+    .service-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4rem;
+      height: 4rem;
+      background: var(--color-slate-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.75rem;
+      transition: background var(--transition-base), transform var(--transition-base);
+    }
+
+    .service-card:hover .service-icon-wrap {
+      background: var(--color-amber-100);
+      transform: scale(1.1);
+    }
+
+    .service-icon-wrap svg {
+      width: 2rem;
+      height: 2rem;
+      color: var(--color-amber-500);
+    }
+
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.875rem;
+      color: var(--color-slate-900);
+      line-height: 1.35;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--color-slate-500);
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      color: var(--color-slate-600);
+      line-height: 1.6;
+    }
+
+    .service-list li::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      min-width: 6px;
+      background: var(--color-amber-500);
+      border-radius: 50%;
+      margin-top: 0.45rem;
+    }
+
+    /* =============================================
+       PHILOSOPHY SECTION
+    ============================================= */
+    #philosophy {
+      padding: 7rem 0;
+      background: var(--color-slate-900);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy-bg-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #fff 0,
+        #fff 1px,
+        transparent 0,
+        transparent 50%
+      );
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+
+    .philosophy-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 46rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .philosophy-heading {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 3.5rem;
+      line-height: 1.2;
+    }
+
+    .philosophy-heading .accent {
+      color: var(--color-amber-400);
+    }
+
+    .philosophy-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .philosophy-body p {
+      font-size: 1.0625rem;
+      line-height: 1.9;
+      color: var(--color-slate-300);
+      font-style: italic;
+    }
+
+    .philosophy-divider {
+      width: 1px;
+      height: 5rem;
+      background: linear-gradient(to bottom, var(--color-amber-500), transparent);
+      margin: 3rem auto 0;
+    }
+
+    /* =============================================
+       ACCESS / COMPANY INFO SECTION
+    ============================================= */
+    #access {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .access-card {
+      max-width: 56rem;
+      margin: 0 auto;
+      background: var(--color-slate-50);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-slate-100);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .access-info {
+      padding: 3.5rem;
+    }
+
+    .access-info h3 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      color: var(--color-slate-900);
+    }
+
+    .access-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .access-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .access-row-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      min-width: 2.5rem;
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .access-row-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--color-slate-500);
+    }
+
+    .access-row-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-slate-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .access-row-value {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-slate-800);
+      line-height: 1.6;
+    }
+
+    .access-map {
+      position: relative;
+      min-height: 320px;
+      background: var(--color-slate-200);
+      overflow: hidden;
+    }
+
+    .access-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--color-slate-900);
+      color: #fff;
+      padding: 3rem 0;
+      border-top: 1px solid var(--color-slate-800);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .footer-logo svg {
+      width: 2rem;
+      height: 2rem;
+      color: var(--color-amber-500);
+    }
+
+    .footer-logo-text {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      font-size: 0.8125rem;
+      color: var(--color-slate-400);
+      text-decoration: none;
+      transition: color var(--transition-base);
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--color-slate-500);
+      letter-spacing: 0.08em;
+    }
+
+    /* =============================================
+       SCROLL REVEAL ANIMATION
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* =============================================
+       RESPONSIVE — TABLET
+    ============================================= */
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-image-wrap {
+        order: -1;
+      }
+
+      .about-quote-card {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* =============================================
+       RESPONSIVE — MOBILE
+    ============================================= */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .access-card {
+        grid-template-columns: 1fr;
+      }
+
+      .access-map {
+        min-height: 260px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGATION
+  ============================================= -->
+  <nav id="navbar" aria-label="メインナビゲーション">
+    <div class="container">
+      <div class="nav-inner">
+
+        <!-- Logo -->
+        <a href="#" class="nav-logo" aria-label="Right education トップへ">
+          <div class="nav-logo-icon">
+            <!-- Shield Check Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 003 10c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286z" />
+            </svg>
+          </div>
+          <span class="nav-logo-text">Right education</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <ul class="nav-links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#access">Access</a></li>
+        </ul>
+
+        <!-- Mobile Toggle -->
+        <button class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="モバイルメニュー">
+    <a href="#about"     onclick="closeMobileMenu()">About</a>
+    <a href="#services"  onclick="closeMobileMenu()">Services</a>
+    <a href="#philosophy" onclick="closeMobileMenu()">Philosophy</a>
+    <a href="#access"    onclick="closeMobileMenu()">Access</a>
+  </div>
+
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section id="hero" aria-label="ヒーロー">
+    <div class="hero-bg"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-deco-2"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Professional Consulting &amp; Education</span>
+        <h1 class="hero-title">
+          正しき知識が、<br />
+          <span class="gradient-text">未来を豊かにする。</span>
+        </h1>
+        <p class="hero-subtitle">
+          合同会社Right educationは、金融、経営、そして教育を通じて、個人と企業の「最適」を形にするプロフェッショナル集団です。
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">
+            事業内容を見る
+            <!-- Arrow Right Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="#philosophy" class="btn-secondary">私たちの想い</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <!-- Chevron Down Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       ABOUT SECTION
+  ============================================= -->
+  <section id="about" aria-label="会社概要">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Text -->
+        <div class="reveal">
+          <span class="section-label">About Us</span>
+          <h2 class="about-heading">合同会社<br />Right education</h2>
+          <div class="about-divider"></div>
+          <p class="about-text">
+            変化の激しい現代において、金融や経営の「正しい情報」を見極めることは容易ではありません。私たちは、単なるコンサルティングに留まらず、クライアントが自ら最適な選択を行えるよう「教育」の視点を最も大切にしています。
+          </p>
+          <p class="about-text">
+            金融資産の運用から企業の組織再編、さらには飲食教育まで、多岐にわたる専門知識を結集し、埼玉県所沢市から全国のお客様へ価値を提供いたします。
+          </p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-title">Expertise</div>
+              <div class="stat-desc">高度な専門性</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Education</div>
+              <div class="stat-desc">本質的な学び</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="about-image-wrap reveal reveal-delay-2">
+          <div class="about-image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+              alt="コーポレートオフィスのイメージ"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-quote-card">
+            <p>"Right solutions for a better future."</p>
+            <span>— 確かな知識こそが、人生の選択肢を広げる。</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SERVICES SECTION
+  ============================================= -->
+  <section id="services" aria-label="事業内容">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <h2 class="section-heading">Services</h2>
+        <p class="section-sub">事業内容</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1: 金融・資産運用 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <!-- TrendingUp Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+            </svg>
+          </div>
+          <h3 class="service-title">金融・資産運用<br />コンサルティング</h3>
+          <p class="service-desc">お客様一人ひとりのライフステージに合わせた最適な資産形成をサポートします。</p>
+          <ul class="service-list">
+            <li>金融商品の販売・仲介・運用コンサルティング</li>
+            <li>ファイナンシャルプランニング業務</li>
+            <li>生命保険・損害保険の募集業務</li>
+            <li>不動産・信託受益権等の資産運用</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: 経営・投資 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <!-- Briefcase Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+          </div>
+          <h3 class="service-title">経営・投資<br />コンサルティング</h3>
+          <p class="service-desc">企業の持続的な成長と価値向上のため、戦略的なアドバイスを提供します。</p>
+          <ul class="service-list">
+            <li>経営コンサルタント業務</li>
+            <li>企業の組織再編に関する仲介・斡旋</li>
+            <li>投融資の調査・企画・コンサルタント</li>
+            <li>起業者に対する資本投資・支援</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: 教育・情報提供 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <!-- BookOpen Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <h3 class="service-title">教育・情報提供事業</h3>
+          <p class="service-desc">「正しき知識」を身につけるための学びの場を提供し、自立した判断力を養います。</p>
+          <ul class="service-list">
+            <li>金融、経済に関わる情報の提供</li>
+            <li>資産形成等に関する教育プログラム</li>
+            <li>食および飲食店事業に関する教育</li>
+            <li>投資教育の普及・啓蒙活動</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       PHILOSOPHY SECTION
+  ============================================= -->
+  <section id="philosophy" aria-label="フィロソフィー">
+    <div class="philosophy-bg-pattern" aria-hidden="true"></div>
+    <div class="container">
+      <div class="philosophy-inner">
+        <h2 class="philosophy-heading reveal">
+          正しき教育への<span class="accent">想い</span>
+        </h2>
+        <div class="philosophy-body">
+          <p class="reveal reveal-delay-1">
+            "Right education" という名前には、私たちの強い信念が込められています。
+          </p>
+          <p class="reveal reveal-delay-2">
+            情報があふれる現代、何が正しく、何が自分にとって必要かを見極めることは非常に困難です。金融も、経営も、そして日々の食も。そのすべての根底にあるのは「知識」です。
+          </p>
+          <p class="reveal reveal-delay-3">
+            私たちは単なるアドバイザーではありません。クライアントのパートナーとして、本質的な学びを提供し、共に成長していく。そのプロセスこそが、持続可能な豊かさを生むと信じています。
+          </p>
+        </div>
+        <div class="philosophy-divider" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       ACCESS / COMPANY INFO SECTION
+  ============================================= -->
+  <section id="access" aria-label="会社情報・アクセス">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <h2 class="section-heading">Company Info</h2>
+        <p class="section-sub">会社概要・アクセス</p>
+      </div>
+
+      <div class="access-card reveal">
+
+        <!-- Info -->
+        <div class="access-info">
+          <h3>会社概要</h3>
+          <div class="access-rows">
+
+            <div class="access-row">
+              <div class="access-row-icon" aria-hidden="true">
+                <!-- Globe Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+              </div>
+              <div>
+                <div class="access-row-label">Name</div>
+                <div class="access-row-value">合同会社Right education</div>
+              </div>
+            </div>
+
+            <div class="access-row">
+              <div class="access-row-icon" aria-hidden="true">
+                <!-- MapPin Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="access-row-label">Location</div>
+                <div class="access-row-value">
+                  〒359-1103<br />
+                  埼玉県所沢市上新井三丁目57番地の11
+                </div>
+              </div>
+            </div>
+
+            <div class="access-row">
+              <div class="access-row-icon" aria-hidden="true">
+                <!-- Users Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="access-row-label">Focus</div>
+                <div class="access-row-value">Consulting &amp; Education</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="access-map">
+          <iframe
+            src="https://maps.google.com/maps?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E4%B8%8A%E6%96%B0%E4%BA%95%E4%B8%89%E4%B8%81%E7%9B%AE57%E7%95%AA%E5%9C%B011&output=embed&hl=ja"
+            title="合同会社Right education 所在地マップ"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-logo">
+          <!-- Shield Check Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 003 10c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286z" />
+          </svg>
+          <span class="footer-logo-text">Right education</span>
+        </div>
+
+        <ul class="footer-nav" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#access">Access</a></li>
+        </ul>
+
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> Right education LLC. All rights reserved.
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* ---- Year ---- */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    /* ---- Navbar scroll state ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* ---- Mobile menu ---- */
+    const toggle    = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* ---- Scroll reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
